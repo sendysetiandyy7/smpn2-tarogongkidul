@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-serif: 'Playfair Display', 'Newsreader', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --color-primary-navy: #0A192F;
+    --color-deep-blue: #0F172A;
+    --color-royal-blue: #1a6a90;
+    --color-brand-blue: #1a6a90;
+    --color-sapphire: #1a6a90;
+    --color-gold: #D97706;
+    --color-gold-light: #F59E0B;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: #1E293B;
+    background-color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Master Academic Texture: Fine Architectural Grid + Dot Matrix */
+.bg-academic-texture {
+    background-color: #F8FAFC;
+    background-image: 
+        radial-gradient(rgba(26, 106, 144, 0.08) 1.25px, transparent 1.25px),
+        linear-gradient(to right, rgba(203, 213, 225, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.35) 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+    background-position: 0 0, 0 0, 0 0;
+    background-attachment: fixed;
+}
+
+/* Subtle Tactile Canvas Grain */
+.bg-canvas-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+/* Elegant Heading */
+.font-display {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.font-editorial-serif {
+    font-family: var(--font-serif);
+}
+
+.mono-meta {
+    font-family: var(--font-mono);
+}
+
+/* Image Zoom Card Effect */
+.card-hover-effect {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+}
+
+/* Smooth Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+}
+
+/* Subtle Scroll-Reveal Animation */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shimmer pulse effect */
+@keyframes shimmer-sweep {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.animate-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shimmer-sweep 2.8s infinite;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Institutional Navigation & Clean Focus States */
+nav a, nav button, header a, header button {
+    -webkit-tap-highlight-color: transparent;
+}
+nav a:focus, nav a:focus-visible, nav a:active,
+header a:focus, header a:focus-visible, header a:active {
+    outline: none !important;
+    box-shadow: none;
+}
+
