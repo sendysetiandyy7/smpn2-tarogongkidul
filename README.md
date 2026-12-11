@@ -1,0 +1,1 @@
+# smpn2-tarogongkidul
